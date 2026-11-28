@@ -247,8 +247,8 @@ class MainActivity : FlutterActivity() {
                                 maxPages = maxPages
                             )
                             result.success(pages)
-                        } catch (e: Exception) {
-                            result.error("OCR_ERROR", e.message, null)
+                        } catch (t: Throwable) {
+                            result.error("OCR_ERROR", t.message ?: t.javaClass.simpleName, null)
                         }
                     }
                 }
@@ -262,8 +262,8 @@ class MainActivity : FlutterActivity() {
                         try {
                             val text = OcrManager.ocrImage(this@MainActivity, imagePath)
                             result.success(text)
-                        } catch (e: Exception) {
-                            result.error("OCR_ERROR", e.message, null)
+                        } catch (t: Throwable) {
+                            result.error("OCR_ERROR", t.message ?: t.javaClass.simpleName, null)
                         }
                     }
                 }
